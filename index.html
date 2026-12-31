@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>支持 MindMap 開發｜請文軟開發喝杯咖啡</title>
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- 主要內容區 -->
+  <main class="max-w-xl mx-auto w-full px-4 py-12">
+    
+    <!-- 專案介紹卡片 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-6">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">🧠</span>
+        <div>
+          <h1 class="text-xl font-bold text-slate-900">MindMap — 鍵盤優先的心智圖編輯器</h1>
+          <p class="text-sm text-slate-500">by 文軟開發 (WenRuan Dev)</p>
+        </div>
+      </div>
+      
+      <p class="text-slate-600 text-sm leading-relaxed mb-4">
+        這是一款使用 Rust + GPUI 打造的 Windows 免費開源心智圖工具，支援全鍵盤操作、節點 Markdown 文件、待辦清單管理與多格式匯出。
+      </p>
+      <p class="text-slate-600 text-sm leading-relaxed">
+        如果你覺得這款工具對你的工作或學習有幫助，歡迎透過下方小額贊助支持後續功能開發與維護！
+      </p>
+    </div>
+
+    <!-- 贊助表單卡片 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <span>☕</span> 請我喝杯咖啡（單次小額贊助）
+      </h2>
+
+      <form id="supportForm" class="space-y-5">
+        <!-- 金額選擇 -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">選擇贊助金額 (TWD)</label>
+          <div class="grid grid-cols-3 gap-3 mb-3">
+            <button type="button" data-amount="100" class="amount-btn border-2 border-amber-500 bg-amber-50 text-amber-900 font-semibold py-2.5 rounded-xl text-sm transition">
+              NT$ 100
+            </button>
+            <button type="button" data-amount="300" class="amount-btn border border-slate-200 hover:border-amber-400 text-slate-700 font-semibold py-2.5 rounded-xl text-sm transition">
+              NT$ 300
+            </button>
+            <button type="button" data-amount="500" class="amount-btn border border-slate-200 hover:border-amber-400 text-slate-700 font-semibold py-2.5 rounded-xl text-sm transition">
+              NT$ 500
+            </button>
+          </div>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 text-sm">NT$</span>
+            <input type="number" id="customAmount" value="100" min="50" max="50000" required
+              class="w-full pl-12 pr-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+              placeholder="或輸入自訂金額（最低 50 元）" />
+          </div>
+        </div>
+
+        <!-- 贊助者暱稱 -->
+        <div>
+          <label for="supporterName" class="block text-sm font-medium text-slate-700 mb-1">你的暱稱（選填）</label>
+          <input type="text" id="supporterName" maxlength="30"
+            class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+            placeholder="例如：熱心網友" />
+        </div>
+
+        <!-- 鼓勵留言 -->
+        <div>
+          <label for="message" class="block text-sm font-medium text-slate-700 mb-1">給開發者的話（選填）</label>
+          <textarea id="message" rows="3" maxlength="200"
+            class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+            placeholder="寫下你想許願的功能或鼓勵的話..."></textarea>
+        </div>
+
+        <!-- 送出按鈕 -->
+        <button type="submit"
+          class="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold py-3 px-6 rounded-xl shadow-sm transition cursor-pointer">
+          前往 PAYUNi 安全結帳（NT$ <span id="displayAmount">100</span>）
+        </button>
+
+        <p class="text-xs text-center text-slate-400">
+          支援信用卡、ATM 虛擬帳號、超商代碼繳費（由 PAYUNi 統一金流提供安全加密交易）
+        </p>
+      </form>
+    </div>
+
+  </main>
+
+  <!-- 頁尾聲明（金流審核必看資訊） -->
+  <footer class="border-t border-slate-200 bg-white py-6 px-4 text-center text-xs text-slate-500 space-y-1.5">
+    <p class="font-medium text-slate-700">營運主體：文軟開發 (WenRuan Dev) ｜ 聯絡信箱：s1521121119@hotmail.com</p>
+    <p>專案原始碼：<a href="https://github.com/S1521121119/MindMap" target="_blank" class="underline hover:text-slate-800">https://github.com/S1521121119/MindMap</a></p>
+    <p class="text-slate-400 max-w-lg mx-auto">
+      服務說明：本頁面提供之收款為個人數位軟體開發與內容創作之單次小額贊助支持，非實體商品買賣，無需物流寄送，付款完成後服務即刻履行。
+    </p>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.amount-btn');
+    const customInput = document.getElementById('customAmount');
+    const displayAmount = document.getElementById('displayAmount');
+
+    function updateAmount(val) {
+      const num = parseInt(val, 10) || 100;
+      customInput.value = num;
+      displayAmount.textContent = num;
+      buttons.forEach(btn => {
+        if (parseInt(btn.dataset.amount, 10) === num) {
+          btn.className = 'amount-btn border-2 border-amber-500 bg-amber-50 text-amber-900 font-semibold py-2.5 rounded-xl text-sm transition';
+        } else {
+          btn.className = 'amount-btn border border-slate-200 hover:border-amber-400 text-slate-700 font-semibold py-2.5 rounded-xl text-sm transition';
+        }
+      });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => updateAmount(btn.dataset.amount));
+    });
+
+    customInput.addEventListener('input', (e) => {
+      displayAmount.textContent = e.target.value || 0;
+    });
+
+    document.getElementById('supportForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      // 金流審核通過拿到 MerID 與 HashKey 後，這裡會串接後端 API 跳轉至 PAYUNi
+      alert('金流服務開通審核中，開通後即可透過 PAYUNi 進行安全結帳！');
+    });
+  </script>
+</body>
+</html>
